@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Story 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+}
+section{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+section.active{display:flex;}
+
+audio{display:none;}
+
+/* PAGE 1 */
+#page1{
+  background:linear-gradient(#ff9a9e,#fad0c4);
+}
+.spider{
+  font-size:120px;
+  margin-bottom:30px;
+}
+button{
+  padding:15px 40px;
+  font-size:20px;
+  border:none;
+  border-radius:30px;
+  background:red;
+  color:white;
+  cursor:pointer;
+  transition:0.6s;
+}
+#nextBtn{
+  display:none;
+  margin-top:30px;
+  background:#111;
+}
+
+/* PAGE 2 */
+#page2{
+  background:linear-gradient(#ffd1dc,#fff);
+}
+.cloud{
+  background:white;
+  border-radius:60%;
+  padding:30px 40px;
+  width:360px;
+  text-align:center;
+  font-size:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  position:absolute;
+  top:80px;
+}
+.cat{
+  font-size:120px;
+  margin-top:80px;
+}
+
+/* PAGE 3 */
+#page3{
+  background:#0b132b;
+}
+.envelope-wrap{
+  position:relative;
+  cursor:pointer;
+}
+.envelope{
+  font-size:180px;
+}
+.press{
+  position:absolute;
+  top:90px;
+  left:50%;
+  transform:translateX(-50%);
+  background:white;
+  padding:6px 18px;
+  border-radius:20px;
+  font-weight:bold;
+}
+.moon-wrap{
+  display:none;
+  position:relative;
+}
+.moon{
+  font-size:380px;
+}
+.moon-text{
+  position:absolute;
+  top:120px;
+  left:50%;
+  transform:translateX(-50%);
+  width:480px;
+  font-size:15px;
+  line-height:1.7;
+  color:#000;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="Globin.mp3" loop></audio>
+
+<!-- PAGE 1 -->
+<section id="page1" class="active">
+  <div class="spider">🕷️</div>
+  <button id="openBtn">OPEN</button>
+  <button id="nextBtn">NEXT</button>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2">
+  <div class="cloud">
+    I want to say something…<br>
+    <b>My Spiderman 🥺💖</b>
+  </div>
+  <div class="cat">😺</div>
+  <button onclick="goEnvelope()">NEXT</button>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3">
+  <div id="envelope" class="envelope-wrap" onclick="openMoon()">
+    <div class="envelope">📨</div>
+    <div class="press">PRESS</div>
+  </div>
+
+  <div id="moon" class="moon-wrap">
+    <div class="moon">🌕</div>
+    <div class="moon-text">
+      I’m sorry... it wasn’t my fault 😔<br><br>
+      I really wanted that walk — wearing your jacket, holding your hand, resting my head on your shoulder 💖<br><br>
+      Sorry... 😥<br><br>
+      <b>And next time no mistake 😉 😜<br>{ OUR FAMILY 💖 🥹 }</b>
+    </div>
+  </div>
+</section>
+
+<script>
+const music = document.getElementById("bgMusic");
+const openBtn = document.getElementById("openBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+let count = 0;
+
+openBtn.onclick = () => {
+  count++;
+  if(count === 1){
+    music.play();
+    openBtn.style.transform = "translateY(150px)";
+  }
+  else if(count === 2){
+    openBtn.style.transform = "translateX(-120px)";
+  }
+  else if(count === 3){
+    openBtn.style.display = "none";
+    nextBtn.style.display = "block";
+  }
+};
+
+nextBtn.onclick = () => {
+  page1.classList.remove("active");
+  page2.classList.add("active");
+};
+
+function goEnvelope(){
+  page2.classList.remove("active");
+  page3.classList.add("active");
+}
+
+function openMoon(){
+  document.getElementById("envelope").style.display = "none";
+  document.getElementById("moon").style.display = "block";
+}
+</script>
+
+</body>
+</html>
